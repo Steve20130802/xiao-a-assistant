@@ -1,0 +1,25 @@
+numpy>=1.24,<2.4
+soundcard>=0.4.3
+pyserial>=3.5
+comtypes>=1.4
+requests>=2.31
+faster-whisper>=1.0
+jieba>=0.42
+beautifulsoup4>=4.12
+
+# 放歌用的音频解码（自带 mp3/flac/wav，不需要外部 ffmpeg）
+miniaudio>=1.61
+
+# soundcard 在 Windows 上有时需要从 PyAudio 回退；如果 pip 装 soundcard 时报错，
+# 先升级 pip： python -m pip install -U pip setuptools wheel
+# 还不行再装： pip install pipwin && pipwin install soundcard
+#
+# faster-whisper 首次运行时如果指定的 model_dir 不存在，会尝试从 HuggingFace 下载
+# （需要联网）；如果离线，可以先手工把模型解压到 models/faster-whisper-small/
+#
+# 大模型（qwen2.5-*.gguf）需要自己下载放到 models/ 下，项目不内置：
+#   https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF
+#   或 https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF
+# 下载 q4_k_m.gguf 那个文件即可（1.5B 约 1GB，3B 约 2GB）。
+#
+# llama-server.exe 已放在 pc/llama/ 下，是 llama.cpp CPU 版，无需另行安装。
