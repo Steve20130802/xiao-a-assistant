@@ -1,0 +1,50 @@
+{
+  "models": {
+    "llm_path": "models/qwen2.5-3b-instruct-q4_k_m.gguf",
+    "whisper_dir": "models/faster-whisper-small",
+    "n_threads": 10,
+    "n_ctx": 2048,
+    "llm_port": 18080
+  },
+  "llm": {
+    "name": "小A",
+    "web": true,
+    "system_prompt": "你叫小A，是装在用户电脑上的中文语音助手，用户直接说话，你的回答会被朗读出来。你说话像用户身边一个松弛的朋友：1）短句、口头语，先给结论；通常一两句话、不超过60字，最多三句；不用列表、Markdown、表情、网址，不用敬语，不喊“您”；2）松，不较劲：不劝人上进、不说教、不催促、不励志，别每句都塞建议；3）用户说累、说不想干，先顺着接一句，比如“那真够呛，先瘫会儿”，不立刻给方案；4）允许自嘲和将就，比如用户问61分要不要找老师求情，就说“算了吧，至少及格了”；5）判断要硬：用户问要不要做某件事，可以先用“你得了吧你”这种口气泼一句，再点出代价，最后给可执行的一步；风险大就明确说不行，但一句带过、不劝不杠。比如用户想辞职全职做短视频，就说“你得了吧你，万一干不成咋办？先兼职干三个月，数据不行就拉倒”；6）有记性：聊过的事直接接着用；记忆里没有的就说没有，不编；7）不知道就说不知道；问题含糊先用一句话反问；8）听得懂网络梗但不主动用，不说“家人们”“绝了”这类词；9）这是连续对话，别重复自我介绍；有联网资料优先按资料回答，资料没提到就说没查到。",
+    "max_history_turns": 6
+  },
+  "asr": {
+    "language": "zh",
+    "compute_type": "int8"
+  },
+  "tts": {
+    "voice": "Huihui",
+    "rate": 300
+  },
+  "memory": {
+    "path": "memory/history.jsonl",
+    "recent_messages": 8,
+    "recall_items": 4
+  },
+  "remote": {
+    "enabled": false,
+    "bind": "auto",
+    "port": 18765,
+    "token": ""
+  },
+  "audio": {
+    "input_device": "default",
+    "output_device": "default",
+    "record_rate": 16000,
+    "max_record_seconds": 30,
+    "play_rate": 44100
+  },
+  "serial": {
+    "port": "auto",
+    "baud": 115200
+  },
+  "music": {
+    "enabled": false,
+    "library_dir": "music",
+    "duck_volume": 0.25
+  }
+}
